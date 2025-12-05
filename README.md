@@ -4,7 +4,7 @@
 ### Setup
 1. Clone the repository:
     ```bash
-    git clone git@github.com:yshrkume/japanese_shrines.git
+    git clone git@github.com:Opolis13/japanese_shrines.git
     ```
 2. Navigate to the project directory:
     ```bash

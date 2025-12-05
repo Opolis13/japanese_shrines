@@ -1,0 +1,59 @@
+{% extends 'form_base.html' %}
+
+{% block title %}Edit Spirit{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Edit Spirit</h1>
+    
+    <form action="/spirits/{{ spirit['spirit_id'] }}/edit" method="POST" class="bg-white shadow-md rounded-lg p-6 space-y-4">
+        <div>
+            <label for="name" class="block text-gray-700 font-medium mb-1">Spirit Name:</label>
+            <input type="text" id="name" name="name" value="{{ spirit['name'] }}" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="description" class="block text-gray-700 font-medium mb-1">Description:</label>
+            <textarea id="description" name="description" cols="50" rows="5" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ spirit['description'] }}</textarea>
+        </div>
+        <div>
+            <label for="type" class="block text-gray-700 font-medium mb-1">Type:</label>
+            <select id="type" name="type" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="KAMI" {% if spirit['type'] == 'KAMI' %}selected{% endif %}>KAMI</option>
+                <option value="YOKAI" {% if spirit['type'] == 'YOKAI' %}selected{% endif %}>YOKAI</option>
+                <option value="NATURE_SPIRIT" {% if spirit['type'] == 'NATURE_SPIRIT' %}selected{% endif %}>NATURE_SPIRIT</option>
+            </select>
+        </div>
+        <div>
+            <label for="popularity" class="block text-gray-700 font-medium mb-1">Popularity:</label>
+            <input type="number" id="popularity" name="popularity" value="{{ spirit['popularity'] }}" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <fieldset class="border border-gray-300 rounded-md p-4">
+            <legend class="text-gray-700 font-medium mb-2">Shrines:</legend>
+            <div class="space-y-2">
+                {% for shrine in shrines %}
+                <label class="block">
+                    <input type="checkbox" name="shrine" value="{{ shrine.shrine_id }}" 
+                        {% if shrine.shrine_id in spirit['shrine_ids'] %}checked{% endif %}
+                        class="mr-2">
+                    {{ shrine.name }}
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <div class="flex justify-end space-x-4">
+            <button type="submit"
+                class="bg-blue-600 text-white font-medium px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Update Spirit
+            </button>
+            <a href="/spirits"
+                class="bg-gray-600 text-white font-medium px-4 py-2 rounded hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                Cancel
+            </a>
+        </div>
+    </form>
+</main>
+{% endblock %}

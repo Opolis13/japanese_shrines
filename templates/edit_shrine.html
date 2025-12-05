@@ -1,0 +1,45 @@
+{% extends 'form_base.html' %}
+
+{% block title %}Edit Shrine{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Edit Shrine</h1>
+    
+    <form action="/shrines/{{ shrine.shrine_id }}/edit" method="POST" class="bg-white shadow-md rounded-lg p-6 space-y-4">
+        <div>
+            <label for="name" class="block text-gray-700 font-medium mb-1">Shrine Name:</label>
+            <input type="text" id="name" name="name" value="{{ shrine.name }}" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="founding_year" class="block text-gray-700 font-medium mb-1">Founding Year:</label>
+            <input type="number" id="founding_year" name="founding_year" value="{{ shrine.founding_year }}" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="prefecture_id" class="block text-gray-700 font-medium mb-1">Prefecture:</label>
+            <select id="prefecture_id" name="prefecture_id"
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">-- Please select --</option>
+                {% for prefecture in prefectures %}
+                <option value="{{ prefecture.prefecture_id }}" 
+                    {% if prefecture.prefecture_id == shrine.prefecture_id %}selected{% endif %}>
+                    {{ prefecture.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="flex justify-end space-x-4">
+            <button type="submit"
+                class="bg-blue-600 text-white font-medium px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Update Shrine
+            </button>
+            <a href="/shrines"
+                class="bg-gray-600 text-white font-medium px-4 py-2 rounded hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                Cancel
+            </a>
+        </div>
+    </form>
+</main>
+{% endblock %}

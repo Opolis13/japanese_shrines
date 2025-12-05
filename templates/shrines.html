@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}Shrine Management{% endblock %}
+
+{% block content %}
+<section class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Shrine Management</h1>
+
+    <!-- Error for trying to delete a foreign key in Shrines -->
+    {% if request.args.get('success') %}
+    <div class="alert alert-success">
+        <span>{{ request.args.get('success') }}</span>
+        <button class="close-alert" onclick="this.parentElement.style.display='none'">&times;</button>
+    </div>
+    {% endif %}
+
+    {% if request.args.get('error') %}
+    <div class="alert alert-danger">
+        <span>{{ request.args.get('error') }}</span>
+        <button class="close-alert" onclick="this.parentElement.style.display='none'">&times;</button>
+    </div>
+    {% endif %}
+
+
+
+    <!-- Search form for shrines -->
+    <form method="GET" action="{{ url_for('shrines') }}" class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+                <label for="name" class="block text-gray-700 font-medium">Search by Name:</label>
+                <input type="text" id="name" name="name" value="{{ request.args.get('name', '') }}"
+                    class="w-full border border-gray-300 rounded-md px-4 py-2">
+            </div>
+            <div>
+                <label for="year" class="block text-gray-700 font-medium">Search by Year:</label>
+                <input type="number" id="year" name="year" value="{{ request.args.get('year', '') }}"
+                    class="w-full border border-gray-300 rounded-md px-4 py-2">
+            </div>
+            <div>
+                <label for="prefecture" class="block text-gray-700 font-medium">Search by Prefecture name:</label>
+                <input type="text" id="prefecture" name="prefecture" value="{{ request.args.get('prefecture', '') }}"
+                    class="w-full border border-gray-300 rounded-md px-4 py-2">
+            </div>
+        </div>
+        <div class="mt-4 flex justify-end space-x-4">
+            <button type="submit"
+                class="bg-blue-600 text-white font-medium px-4 py-2 rounded hover:bg-blue-700">Search</button>
+            <button type="button" onclick="window.location.href='{{ url_for('shrines') }}'"
+                class="bg-gray-600 text-white font-medium px-4 py-2 rounded hover:bg-gray-700">Reset</button>
+        </div>
+    </form>
+
+    <a href="{{ url_for('new_shrine') }}"
+        class="inline-block bg-green-600 text-white font-medium px-4 py-2 rounded hover:bg-green-700 mb-6">Add New
+        Shrine</a>
+
+    <!-- Table for the shrine data -->
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white shadow-md rounded-lg">
+            <thead class="bg-blue-600 text-white">
+                <tr>
+                    <th class="px-4 py-2 text-left">Shrine ID</th>
+                    <th class="px-4 py-2 text-left">Name</th>
+                    <th class="px-4 py-2 text-left">Founding Year</th>
+                    <th class="px-4 py-2 text-left">Prefecture Name</th>
+                    <th class="px-4 py-2 text-left">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for shrine in shrines %}
+                <tr class="border-t border-gray-200 hover:bg-gray-50">
+                    <td class="px-4 py-2">{{ shrine.shrine_id }}</td>
+                    <td class="px-4 py-2">{{ shrine.name }}</td>
+                    <td class="px-4 py-2">{{ shrine.founding_year }}</td>
+                    <td class="px-4 py-2">{{ shrine['prefecture_name'] }}</td>
+                    <td class="px-4 py-2">
+                        <a href="{{ url_for('edit_shrine', id=shrine.shrine_id) }}"
+                            class="bg-yellow-500 text-white font-medium px-3 py-1 rounded hover:bg-yellow-600">Edit</a>
+                        <form action="{{ url_for('delete_shrine', id=shrine.shrine_id) }}" method="POST" class="inline">
+                            <button type="submit"
+                                class="bg-red-600 text-white font-medium px-3 py-1 rounded hover:bg-red-700"
+                                onclick="return confirm('Are you sure you want to delete this shrine?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{{ url_for('home') }}"
+        class="inline-block bg-gray-600 text-white font-medium px-4 py-2 rounded hover:bg-gray-700 mt-6">Back</a>
+</section>
+
+<style>
+    /* Alert Box for failed FK delete (aka shrines page) */
+    .alert {
+        position: relative;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .close-alert {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .close-alert:hover {
+        color: #333;
+    }
+</style>
+
+{% endblock %}

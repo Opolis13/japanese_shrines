@@ -1,0 +1,78 @@
+{% extends 'form_base.html' %}
+
+{% block title %}Edit Festival{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Edit Festival</h1>
+    
+    <form action="{{ url_for('edit_festival', festival_id=festival['festival_id']) }}" method="POST" class="bg-white shadow-md rounded-lg p-6 space-y-4">
+        <div>
+            <label for="name" class="block text-gray-700 font-medium mb-1">Festival Name:</label>
+            <input type="text" id="name" name="name" value="{{ festival['name'] }}" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="description" class="block text-gray-700 font-medium mb-1">Description:</label>
+            <textarea id="description" name="description" cols="50" rows="5" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ festival['description'] }}</textarea>
+        </div>
+        <div>
+            <label for="start_date" class="block text-gray-700 font-medium mb-1">Start Date:</label>
+            <input type="date" id="start_date" name="start_date" value="{{ festival['start_date'] }}" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="end_date" class="block text-gray-700 font-medium mb-1">End Date:</label>
+            <input type="date" id="end_date" name="end_date" value="{{ festival['end_date'] }}" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <fieldset class="border border-gray-300 rounded-md p-4">
+            <legend class="text-gray-700 font-medium mb-2">Shrine:</legend>
+            <div class="space-y-2">
+                {% for shrine in shrines %}
+                <label class="block">
+                    <input type="radio" name="shrine" value="{{ shrine.shrine_id }}" {% if shrine.shrine_id == festival['shrine_id'] %}checked{% endif %}
+                        class="mr-2">
+                    {{ shrine.name }}
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <fieldset class="border border-gray-300 rounded-md p-4">
+            <legend class="text-gray-700 font-medium mb-2">Myths:</legend>
+            <div class="space-y-2">
+                {% for myth in myths %}
+                <label class="block">
+                    <input type="checkbox" name="myth" value="{{ myth.myth_id }}" {% if myth.myth_id in festival['myth_ids'] %}checked{% endif %}
+                        class="mr-2">
+                    {{ myth.name }}
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <fieldset class="border border-gray-300 rounded-md p-4">
+            <legend class="text-gray-700 font-medium mb-2">Spirits:</legend>
+            <div class="space-y-2">
+                {% for spirit in spirits %}
+                <label class="block">
+                    <input type="checkbox" name="spirit" value="{{ spirit.spirit_id }}" {% if spirit.spirit_id in festival['spirit_ids'] %}checked{% endif %}
+                        class="mr-2">
+                    {{ spirit.name }}
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <div class="flex justify-end space-x-4">
+            <button type="submit"
+                class="bg-blue-600 text-white font-medium px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Save Changes
+            </button>
+            <a href="/festivals"
+                class="bg-gray-600 text-white font-medium px-4 py-2 rounded hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                Cancel
+            </a>
+        </div>
+    </form>
+</main>
+{% endblock %}

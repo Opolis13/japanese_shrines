@@ -1,0 +1,44 @@
+{% extends 'form_base.html' %}
+
+{% block title %}Add New Myth{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Add New Myth</h1>
+    
+    <form action="/myths/new" method="POST" class="bg-white shadow-md rounded-lg p-6 space-y-4">
+        <div>
+            <label for="name" class="block text-gray-700 font-medium mb-1">Myth Name:</label>
+            <input type="text" id="name" name="name" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="description" class="block text-gray-700 font-medium mb-1">Description:</label>
+            <textarea id="description" name="description" cols="50" rows="5" required
+                class="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <fieldset class="border border-gray-300 rounded-md p-4">
+            <legend class="text-gray-700 font-medium mb-2">Associated Spirits:</legend>
+            <div class="space-y-2">
+                {% for spirit in spirits %}
+                <label class="block">
+                    <input type="checkbox" name="spirit_ids" value="{{ spirit.spirit_id }}"
+                        class="mr-2">
+                    {{ spirit['name'] }}
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <div class="flex justify-end space-x-4">
+            <button type="submit"
+                class="bg-blue-600 text-white font-medium px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Add Myth
+            </button>
+            <a href="/myths"
+                class="bg-gray-600 text-white font-medium px-4 py-2 rounded hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                Cancel
+            </a>
+        </div>
+    </form>
+</main>
+{% endblock %}

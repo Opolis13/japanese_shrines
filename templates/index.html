@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Japanese Shrines Project{% endblock %}
+
+{% block content %}
+<section class="bg-white py-8">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Welcome to the Japanese Shrine Database</h2>
+        <p class="text-gray-600 mb-2">
+            This platform allows administrators to view, add, edit, and delete entries within the database.
+        </p>
+        <p class="text-gray-600">
+            From historic shrines to legendary spirits and festivals, explore the intricate cultural heritage of Japan.
+        </p>
+    </div>
+</section>
+
+<section class="bg-gray-100 py-10">
+    <div class="container mx-auto px-4">
+        <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Explore Our Collections</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="card bg-white shadow-md rounded-lg p-6 text-center">
+                <h3 class="text-lg font-bold text-blue-800 mb-2">Shrines</h3>
+                <p class="text-gray-600 mb-4">Discover historic shrines from around Japan.</p>
+                <a href="{{ url_for('shrines') }}" 
+                   class="inline-block bg-blue-600 text-white font-medium py-2 px-4 rounded hover:bg-blue-700">
+                   Go to Shrines
+                </a>
+            </div>
+            <div class="card bg-white shadow-md rounded-lg p-6 text-center">
+                <h3 class="text-lg font-bold text-blue-800 mb-2">Spirits</h3>
+                <p class="text-gray-600 mb-4">Learn about mythical spirits that inhabit Japanese folklore.</p>
+                <a href="{{ url_for('spirits') }}" 
+                   class="inline-block bg-blue-600 text-white font-medium py-2 px-4 rounded hover:bg-blue-700">
+                   Go to Spirits
+                </a>
+            </div>
+            <div class="card bg-white shadow-md rounded-lg p-6 text-center">
+                <h3 class="text-lg font-bold text-blue-800 mb-2">Myths</h3>
+                <p class="text-gray-600 mb-4">Uncover Japanese myths and legends.</p>
+                <a href="{{ url_for('myths') }}" 
+                   class="inline-block bg-blue-600 text-white font-medium py-2 px-4 rounded hover:bg-blue-700">
+                   Go to Myths
+                </a>
+            </div>
+            <div class="card bg-white shadow-md rounded-lg p-6 text-center">
+                <h3 class="text-lg font-bold text-blue-800 mb-2">Festivals</h3>
+                <p class="text-gray-600 mb-4">Explore various festivals that celebrate Japanese history.</p>
+                <a href="{{ url_for('festivals') }}" 
+                   class="inline-block bg-blue-600 text-white font-medium py-2 px-4 rounded hover:bg-blue-700">
+                   Go to Festivals
+                </a>
+            </div>
+            <div class="card bg-white shadow-md rounded-lg p-6 text-center">
+                <h3 class="text-lg font-bold text-blue-800 mb-2">Prefectures</h3>
+                <p class="text-gray-600 mb-4">Explore various prefectures.</p>
+                <a href="{{ url_for('prefectures') }}" 
+                   class="inline-block bg-blue-600 text-white font-medium py-2 px-4 rounded hover:bg-blue-700">
+                   Go to Prefectures
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

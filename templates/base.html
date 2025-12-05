@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Japanese Shrines Project{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans leading-relaxed flex flex-col min-h-screen">
+    <header class="bg-blue-800 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl font-bold">
+                <a href="{{ url_for('home') }}" class="hover:underline hover:text-blue-300">
+                    Japanese Shrines Project
+                </a>
+            </h1>
+            <p class="text-lg mt-2">
+                Explore and manage an extensive database of Japanese shrines, spirits, myths, and festivals.
+            </p>
+        </div>
+        <nav class="mt-4 bg-blue-700 py-3">
+            <div class="container mx-auto px-4 flex justify-center space-x-4">
+                <a href="{{ url_for('shrines') }}" class="text-white hover:bg-blue-600 px-4 py-2 rounded">Shrines</a>
+                <a href="{{ url_for('spirits') }}" class="text-white hover:bg-blue-600 px-4 py-2 rounded">Spirits</a>
+                <a href="{{ url_for('myths') }}" class="text-white hover:bg-blue-600 px-4 py-2 rounded">Myths</a>
+                <a href="{{ url_for('festivals') }}"
+                    class="text-white hover:bg-blue-600 px-4 py-2 rounded">Festivals</a>
+                <a href="{{ url_for('prefectures') }}"
+                    class="text-white hover:bg-blue-600 px-4 py-2 rounded">Prefectures</a>
+            </div>
+        </nav>
+    </header>
+    <main class="container mx-auto px-4 py-8 bg-gray-100 shadow-md rounded-lg flex-grow">
+        {% block content %}
+        <p class="text-center text-lg">Welcome to the Japanese Shrines Project</p>
+        {% endblock %}
+    </main>
+    <footer class="bg-gray-900 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">© 2024 Japanese Shrines Project | Yasuhiro Kume / Joshua Wallace / Scott Li</p>
+        </div>
+    </footer>
+</body>
+
+</html>
